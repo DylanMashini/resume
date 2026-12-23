@@ -1,0 +1,156 @@
+---
+import { Font } from "astro:assets";
+import { profile, experience, projects } from "../data/site";
+import "../styles/site.css";
+
+const title = "Dylan Mashini, software engineer";
+const description =
+  "Dylan Mashini is a computer science student at the University of Virginia. Experience, projects and contact details.";
+const canonical = new URL("/", Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
+const mailto = `mailto:${profile.email}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dylan Mashini. Computer science at the University of Virginia." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--font-serif" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-sans" preload={[{ subset: "latin" }]} />
+  </head>
+  <body>
+    <a class="skip" href="#experience">Skip to content</a>
+
+    <div class="page">
+      <header class="intro">
+        <h1>{profile.name}</h1>
+        <p class="pitch">{profile.pitch}</p>
+        <p class="details">
+          {profile.details.map((line) => <span>{line} </span>)}
+        </p>
+        <ul class="actions">
+          <li>
+            <a class="button" href={profile.resume} download="Dylan-Mashini-Resume.pdf">Download resume</a>
+          </li>
+          <li><a href={mailto}>Email</a></li>
+          <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </header>
+
+      <main>
+        <section id="experience" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <div class="entries">
+          {
+            experience.map((job) => (
+              <article class="entry">
+                <header>
+                  <h3>
+                    <a href={job.url} target="_blank" rel="noopener noreferrer">{job.company}</a>
+                  </h3>
+                  <p class="context">
+                    {job.role}, {job.dates}
+                  </p>
+                </header>
+                <p>{job.summary}</p>
+                <ul class="points">
+                  {job.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+          </div>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <div class="entries">
+          {
+            projects.map((project) => (
+              <article class="entry">
+                <header>
+                  <h3>{project.name}</h3>
+                  {project.context && <p class="context">{project.context}</p>}
+                </header>
+                <p>{project.description}</p>
+                <ul class="points">
+                  {project.facts.map((fact) => (
+                    <li>{fact}</li>
+                  ))}
+                </ul>
+                <ul class="tags" aria-label="Built with">
+                  {project.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+                {(project.repo || project.demo) && (
+                  <ul class="links">
+                    {project.demo && (
+                      <li>
+                        <a href={project.demo.url} target="_blank" rel="noopener noreferrer">
+                          {project.demo.label}
+                          <span class="sr-only">, {project.name}</span>
+                        </a>
+                      </li>
+                    )}
+                    {project.repo && (
+                      <li>
+                        <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                          GitHub
+                          <span class="sr-only">, {project.name} source</span>
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                )}
+              </article>
+            ))
+          }
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact</h2>
+          <div class="entries">
+          <p>
+            Email is the fastest way to reach me:{" "}
+            <a href={mailto}>{profile.email}</a>
+          </p>
+          <ul class="actions">
+            <li>
+              <a class="button" href={profile.resume} download="Dylan-Mashini-Resume.pdf">Download resume</a>
+            </li>
+            <li><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
