@@ -3,7 +3,7 @@
 export const profile = {
   name: "Dylan Mashini",
   pitch:
-    "Computer science student at the University of Virginia who spent two years building and running AI moderation for online communities of 400,000+ users.",
+    "AI Native Developer currently studying CS at UVA, experience includes AI moderation suite for online communities currently serving 400k+ users",
   details: [
     "B.S. Computer Science, Economics minor, graduating May 2029.",
     "Interested in general software, infrastructure, and ML/AI.",
